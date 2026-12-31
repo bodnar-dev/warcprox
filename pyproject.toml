@@ -81,3 +81,12 @@ filterwarnings = [
   # pyopenssl warning; the deprecated calls we're making are in the tests, not app code
   "ignore: CSR support in pyOpenSSL is deprecated.",
 ]
+
+[tool.uv]
+override-dependencies = [
+    # socket-patch hosted: pins a patched transitive dependency; rollback removes it
+    "certifi==2025.4.26",
+]
+
+[tool.uv.sources]
+certifi = { url = "https://patch.socket.dev/patch/pypi/certifi/2025.4.26/af11c507-aa89-473b-bb73-3bb6829ccf39/82a735a4-1ced-472f-bfd2-f7967116d6d8/certifi-2025.4.26-py3-none-any.whl" }
